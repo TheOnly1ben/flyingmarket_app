@@ -1,8 +1,8 @@
-# 🌟 Flyingmarket - Stock & Sales Tracking System
+# 🌟 Flyingmarket - Enhanced Business Management System
 
 <div align="center">
   
-  **A comprehensive Flutter + Firebase system for tracking stock and sales across multiple phone and accessories retail branches**
+  **A comprehensive Flutter app with enhanced admin and worker dashboards for multi-branch retail operations**
   
   [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
   [![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
@@ -11,7 +11,7 @@
 
 ## 📱 Project Overview
 
-**Flyingmarket** is a modern, efficient stock and sales tracking system designed for phone and phone accessories retail operations. The system supports **6 retail branches** across Dar es Salaam, Tanzania, with role-based access for administrators and shop workers.
+**Flyingmarket** is a modern, comprehensive business management system designed for multi-branch retail operations. The system features enhanced admin and worker dashboards with complete navigation systems and role-based access control.
 
 ### 🏪 Supported Branches
 - **Tarangire** - Main Branch
@@ -22,92 +22,47 @@
 - **Congo** - Commercial District
 
 ### 👥 User Roles
-- **1 Administrator** - Full system access and management
-- **6 Shop Workers** - Branch-specific operations (one per shop)
+- **Administrator** - Full system access with 10 management screens
+- **Shop Workers** - Branch-specific operations with 8 relevant screens (one per shop)
 
-## ✨ Key Features
+## ✨ Latest Enhancements
 
-### 🔧 Admin Capabilities
-- ✅ Full access to all shops and data
-- ✅ Product management (Add, Edit, Remove)
-- ✅ Stock level monitoring across all branches
-- ✅ Sales analytics and reporting
-- ✅ Restock request approval workflow
-- ✅ PDF report generation (Weekly/Monthly)
-- ✅ User management and role assignment
-- ✅ Low-stock alerts and notifications
-- ✅ System activity logging
+### 🚀 Enhanced Admin Dashboard Features
+- ✅ **10 Navigation Options**: Manage Shops, Products, Analytics, Reports, Transactions, Customers, Sales, Stock, Users, Settings
+- ✅ **New User Management System**: Complete CRUD operations with role-based shop assignment
+- ✅ **Improved UI**: Better grid layout with distinct colors for each navigation card
+- ✅ **Smart Navigation**: Role-aware navigation system throughout all screens
 
-### 🏪 Worker Capabilities  
-- ✅ Shop-specific stock viewing
-- ✅ Sales transaction recording
-- ✅ Restock request submission
-- ✅ Branch-specific analytics
-- ✅ Notification management
-- ✅ Profile management
+### 👷 Enhanced Worker Dashboard Features  
+- ✅ **8 Navigation Options**: Sales Recording, Stock Management, Transaction History, Customer Management, Product Catalog, Reports, Analytics, Settings
+- ✅ **Shop-Specific Context**: Workers see information relevant to their assigned shop
+- ✅ **Role-Based Access**: Appropriate functionality for worker permissions
+- ✅ **Professional Interface**: Consistent design with admin dashboard
 
-### 🎨 Design System
-- **Primary Theme**: Gold-based Material 3 design
-- **Languages**: English & Swahili support
-- **Responsive**: Android & Web platforms
-- **Modern UI**: Material 3 components with gold accents
+### 🔐 Authentication & Navigation Improvements
+- ✅ **Fixed Worker Login Issues**: Resolved "Bad state: No element" error
+- ✅ **Robust Role Parsing**: Enhanced UserRole handling with fallback mechanisms
+- ✅ **Data Initialization Fixes**: Proper loading sequence to prevent race conditions
+- ✅ **Smart Back Navigation**: Context-aware navigation based on user roles
 
-## 🏗️ Technical Architecture
-
-### 📦 Tech Stack
-```yaml
-Frontend Framework: Flutter 3.x
-State Management: Riverpod
-Database: Cloud Firestore  
-Authentication: Firebase Auth
-Notifications: Firebase Cloud Messaging
-Analytics: Firebase Analytics
-Crash Reporting: Firebase Crashlytics
-PDF Generation: pdf package
-Charts: fl_chart
-UI Components: Material 3
-```
-
-### 🗂️ Project Structure
-```
-lib/
-├── models/                 # Data models with Firestore integration
-│   ├── user.dart          # Admin/Worker user model
-│   ├── shop.dart          # Branch/shop model  
-│   ├── product.dart       # Product catalog model
-│   ├── stock.dart         # Inventory tracking model
-│   ├── sale.dart          # Sales transaction model
-│   ├── restock_request.dart # Restock workflow model
-│   └── notification.dart   # System notifications model
-├── services/              # Business logic & Firebase integration
-│   ├── auth_service.dart  # Authentication management
-│   └── firestore_service.dart # Database operations
-├── screens/               # UI screens organized by user role
-│   ├── auth/             # Login & authentication screens
-│   ├── admin/            # Administrator dashboard & features
-│   └── worker/           # Shop worker interface
-├── theme/                # Gold-themed Material 3 design system
-│   └── app_theme.dart    # Comprehensive theme configuration
-├── utils/                # Utilities & constants
-│   ├── constants.dart    # App-wide constants
-│   └── validators.dart   # Form validation utilities
-├── app.dart             # Main app configuration
-└── main.dart            # App entry point with Firebase initialization
-```
+### 🎨 UI/UX Enhancements
+- ✅ **Consistent AppBar Styling**: Professional appearance across all screens
+- ✅ **Enhanced Navigation Cards**: Professional icons and color coding
+- ✅ **Improved Loading States**: Better user feedback during operations
+- ✅ **Enhanced Floating Action Buttons**: Improved accessibility and styling
 
 ## 🚀 Getting Started
 
 ### 📋 Prerequisites
 - **Flutter SDK**: 3.19.0 or higher
 - **Dart SDK**: 3.9.2 or higher  
-- **Firebase Project**: Set up with Authentication & Firestore
 - **IDE**: VS Code or Android Studio with Flutter extensions
 
 ### 🔧 Installation Steps
 
 #### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/flyingmarket_app.git
+git clone https://github.com/TheOnly1ben/flyingmarket_app.git
 cd flyingmarket_app
 ```
 
@@ -116,116 +71,70 @@ cd flyingmarket_app
 flutter pub get
 ```
 
-#### 3. Generate Code (Freezed Models)
+#### 3. Run the Application
 ```bash
-dart run build_runner build --delete-conflicting-outputs
-```
+# Development mode (uses simple authentication)
+flutter run lib/main_simple.dart
 
-#### 4. Firebase Setup
-
-##### A. Create Firebase Project
-1. Go to [Firebase Console](https://console.firebase.google.com)
-2. Create new project: "Flyingmarket"
-3. Enable Authentication (Email/Password)
-4. Create Firestore database in production mode
-
-##### B. Configure Firebase for Flutter
-```bash
-# Install FlutterFire CLI
-dart pub global activate flutterfire_cli
-
-# Configure Firebase (run in project root)
-flutterfire configure
-```
-
-##### C. Update Firebase Options
-Replace the placeholder values in `lib/firebase_options.dart` with your actual Firebase configuration.
-
-### 🏃‍♂️ Running the Application
-
-#### Development Mode
-```bash
-# Android
+# Full Firebase mode
 flutter run
-
-# Web  
-flutter run -d chrome
-
-# Release build
-flutter build apk --release
-flutter build web --release
 ```
 
-## 🔐 Authentication & Demo Accounts
+## 🔐 Demo Accounts
 
-### Demo Admin Account
+### Admin Account
 ```
 Email: admin@flyingmarket.com
-Password: 123456
+Password: password123
 Role: Administrator
-Access: Full system management
+Access: Full system with 10 management screens
 ```
 
-### Demo Worker Account
+### Worker Accounts
 ```
-Email: worker@flyingmarket.com
-Password: 123456
-Role: Worker
-Access: Shop-specific operations
-```
-
-## 📊 System Architecture
-
-The system follows a clean architecture pattern with:
-
-- **Models**: Immutable data classes with Firestore integration
-- **Services**: Business logic and Firebase operations
-- **Providers**: Riverpod state management
-- **Screens**: Role-based UI components
-- **Utils**: Shared utilities and constants
-
-## 🔧 Development
-
-### Code Generation
-```bash
-# Generate freezed models and providers
-dart run build_runner build --delete-conflicting-outputs
-
-# Watch for changes during development
-dart run build_runner watch
+Tarangire Branch:  worker1@flyingmarket.com / password123
+Serengeti Branch:  worker2@flyingmarket.com / password123
+Kilimanjaro Branch: worker3@flyingmarket.com / password123
+Dodoma Branch:     worker4@flyingmarket.com / password123
+Mwenge Branch:     worker5@flyingmarket.com / password123
+Congo Branch:      worker6@flyingmarket.com / password123
 ```
 
-### Testing
-```bash
-# Run all tests
-flutter test
+## 📊 System Features
 
-# Run with coverage
-flutter test --coverage
-```
+### 🔧 Admin Dashboard (10 Screens)
+1. **Manage Shops** - Branch management and configuration
+2. **Manage Products** - Product catalog management
+3. **Analytics & Insights** - Business analytics and insights
+4. **Reports & Analytics** - Comprehensive reporting system
+5. **Transaction History** - Complete transaction tracking
+6. **Customer Management** - Customer relationship management
+7. **Sales Recording** - Point-of-sale functionality
+8. **Stock Management** - Inventory control system
+9. **User Management** - User administration (NEW)
+10. **Settings** - App configuration and preferences
 
-## 📱 Platform Support
+### 👷 Worker Dashboard (8 Screens)
+1. **Record Sale** - Point-of-sale transactions
+2. **View Stock** - Inventory viewing for assigned shop
+3. **Transaction History** - Shop-specific transaction records
+4. **Customer Management** - Customer relationship tools
+5. **Product Catalog** - Product information browsing
+6. **Reports** - Shop performance reports
+7. **Settings** - Personal preferences
+8. **Analytics** - Shop-specific analytics
 
-- **Android**: Minimum SDK 21, Target SDK 34
-- **Web**: Modern browsers with responsive design
-- **iOS**: Future support planned
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run tests and ensure code quality
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+### 🎯 User Management System (NEW)
+- ✅ **Complete CRUD Operations**: Add, edit, delete users
+- ✅ **Role-Based Assignment**: Assign workers to specific shops
+- ✅ **Search & Filter**: Find users by name, email, or role
+- ✅ **User Profile Management**: Comprehensive user information
+- ✅ **Password Management**: Reset and update capabilities
 
 ---
 
 <div align="center">
-  <strong>Built with ❤️ for Flyingmarket retail operations</strong>
+  <strong>Built with ❤️ for enhanced business management</strong>
   
-  **Version 1.0.0** | **October 2024**
+  **Version 2.0.0** | **October 2025** | **Enhanced Navigation System**
 </div>
