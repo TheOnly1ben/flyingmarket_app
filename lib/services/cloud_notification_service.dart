@@ -19,6 +19,7 @@ class CloudNotificationService {
 
   // Initialize FCM with enhanced features
   Future<void> initialize() async {
+    // Check if we should run in development mode
     if (_developmentMode) {
       print('🔥 Notifications: Running in development mode');
       return;
@@ -55,6 +56,8 @@ class CloudNotificationService {
 
       // Subscribe to role-based topics
       await _subscribeToTopics();
+
+      print('🔥 Firebase Cloud Messaging initialized successfully');
     } catch (e) {
       print('❌ FCM initialization failed: $e');
     }
@@ -374,7 +377,7 @@ class CloudNotificationService {
       'notification': {
         'title': '📦 Low Stock Alert',
         'body':
-            '$productName in $shopName is running low (${currentStock} left, reorder at $reorderLevel)',
+            '$productName in $shopName is running low ($currentStock left, reorder at $reorderLevel)',
       },
       'data': {
         'type': 'low_stock',

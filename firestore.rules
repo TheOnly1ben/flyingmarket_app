@@ -1,0 +1,145 @@
+// Firestore Security Rules for FlyingMarket App
+// Copy this content to Firebase Console → Firestore → Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && getUserRole() == 'admin';
+    }
+    
+    function isWorker() {
+      return isAuthenticated() && getUserRole() == 'worker';
+    }
+    
+    function getUserShopId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.shopId;
+    }
+    
+    function canAccessShop(shopId) {
+      return isAdmin() || (isWorker() && getUserShopId() == shopId);
+    }
+
+    // Users collection
+    match /users/{userId} {
+      // Users can read their own data, admins can read all
+      allow read: if isAuthenticated() && 
+        (request.auth.uid == userId || isAdmin());
+      
+      // Only admins can create/update/delete users
+      allow write: if isAdmin();
+    }
+
+    // Shops collection
+    match /shops/{shopId} {
+      // Admins can access all shops, workers only their assigned shop
+      allow read: if canAccessShop(shopId);
+      
+      // Only admins can create/update/delete shops
+      allow write: if isAdmin();
+    }
+
+    // Products collection
+    match /products/{productId} {
+      // All authenticated users can read products
+      allow read: if isAuthenticated();
+      
+      // Only admins can create/update/delete products
+      allow write: if isAdmin();
+    }
+
+    // Stocks collection
+    match /stocks/{stockId} {
+      // Users can read stocks for shops they have access to
+      allow read: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(resource.data.shopId));
+      
+      // Users can update stocks for their shop, admins can update all
+      allow write: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(resource.data.shopId)) &&
+        // Validate stock quantity is not negative
+        request.resource.data.availableQuantity >= 0;
+    }
+
+    // Sales collection
+    match /sales/{saleId} {
+      // Users can read sales for shops they have access to
+      allow read: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(resource.data.shopId));
+      
+      // Users can create sales for their shop, admins can create for all shops
+      allow create: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(request.resource.data.shopId)) &&
+        // Validate sale data
+        request.resource.data.quantitySold > 0 &&
+        request.resource.data.totalAmount > 0;
+      
+      // Only admins can update/delete sales
+      allow update, delete: if isAdmin();
+    }
+
+    // Transactions collection
+    match /transactions/{transactionId} {
+      // Users can read transactions for shops they have access to
+      allow read: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(resource.data.shopId));
+      
+      // Users can create transactions for their shop
+      allow create: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(request.resource.data.shopId));
+      
+      // Only admins can update/delete transactions
+      allow update, delete: if isAdmin();
+    }
+
+    // Reports collection (future use)
+    match /reports/{reportId} {
+      // Users can read reports for shops they have access to
+      allow read: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(resource.data.shopId));
+      
+      // Users can create reports for their shop
+      allow create: if isAuthenticated() && 
+        (isAdmin() || canAccessShop(request.resource.data.shopId));
+      
+      // Only admins can update/delete reports
+      allow update, delete: if isAdmin();
+    }
+
+    // Analytics collection (aggregated data)
+    match /analytics/{analyticsId} {
+      // Only authenticated users can read analytics
+      allow read: if isAuthenticated();
+      
+      // Only system/admins can write analytics data
+      allow write: if isAdmin();
+    }
+
+    // Notifications collection
+    match /notifications/{notificationId} {
+      // Users can read their own notifications
+      allow read: if isAuthenticated() && 
+        (resource.data.userId == request.auth.uid || isAdmin());
+      
+      // System and admins can create notifications
+      allow create: if isAdmin();
+      
+      // Users can update their notification status (mark as read)
+      allow update: if isAuthenticated() && 
+        resource.data.userId == request.auth.uid &&
+        // Only allow updating read status
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['isRead', 'readAt']);
+    }
+  }
+}

@@ -41,48 +41,48 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBvKU-dGXta1fn3u6WFXC2ltLtm-1s2y3B',
-    appId: '1:847594281234:web:c4d5e6f7g8h9i0j1k2l3m4n5',
-    messagingSenderId: '847594281234',
+    apiKey: 'AIzaSyDlCIFuGlJyRUD0pGpOIR5IcVcDyKuaf_I',
+    appId: '1:624126531741:web:ad1d178f082daeb84d5c74',
+    messagingSenderId: '624126531741',
     projectId: 'flyingmarket-business-app',
     authDomain: 'flyingmarket-business-app.firebaseapp.com',
-    storageBucket: 'flyingmarket-business-app.appspot.com',
-    measurementId: 'G-1234567890',
+    storageBucket: 'flyingmarket-business-app.firebasestorage.app',
+    measurementId: 'G-JF4S91LQ4K',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBvKU-dGXta1fn3u6WFXC2ltLtm-1s2y3B',
-    appId: '1:847594281234:android:a1b2c3d4e5f6789abcdef012',
-    messagingSenderId: '847594281234',
+    apiKey: 'AIzaSyDseLzs0zYXNyAmonLcXKTDE80cpYEjWE0',
+    appId: '1:624126531741:android:d0a9429352d330824d5c74',
+    messagingSenderId: '624126531741',
     projectId: 'flyingmarket-business-app',
-    storageBucket: 'flyingmarket-business-app.appspot.com',
+    storageBucket: 'flyingmarket-business-app.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBvKU-dGXta1fn3u6WFXC2ltLtm-1s2y3B',
-    appId: '1:847594281234:ios:b2c3d4e5f6789abcdef01234',
-    messagingSenderId: '847594281234',
+    apiKey: 'AIzaSyCuXvys5pgRdQxYzJC06gLyoq6QzUFvthg',
+    appId: '1:624126531741:ios:ae0dc0a6a1c026144d5c74',
+    messagingSenderId: '624126531741',
     projectId: 'flyingmarket-business-app',
-    storageBucket: 'flyingmarket-business-app.appspot.com',
+    storageBucket: 'flyingmarket-business-app.firebasestorage.app',
     iosBundleId: 'com.example.flyingmarketApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBvKU-dGXta1fn3u6WFXC2ltLtm-1s2y3B',
-    appId: '1:847594281234:ios:b2c3d4e5f6789abcdef01234',
-    messagingSenderId: '847594281234',
+    apiKey: 'AIzaSyCuXvys5pgRdQxYzJC06gLyoq6QzUFvthg',
+    appId: '1:624126531741:ios:ae0dc0a6a1c026144d5c74',
+    messagingSenderId: '624126531741',
     projectId: 'flyingmarket-business-app',
-    storageBucket: 'flyingmarket-business-app.appspot.com',
+    storageBucket: 'flyingmarket-business-app.firebasestorage.app',
     iosBundleId: 'com.example.flyingmarketApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBvKU-dGXta1fn3u6WFXC2ltLtm-1s2y3B',
-    appId: '1:847594281234:web:c4d5e6f7g8h9i0j1k2l3m4n5',
-    messagingSenderId: '847594281234',
+    apiKey: 'AIzaSyDlCIFuGlJyRUD0pGpOIR5IcVcDyKuaf_I',
+    appId: '1:624126531741:web:ad1d178f082daeb84d5c74',
+    messagingSenderId: '624126531741',
     projectId: 'flyingmarket-business-app',
     authDomain: 'flyingmarket-business-app.firebaseapp.com',
-    storageBucket: 'flyingmarket-business-app.appspot.com',
-    measurementId: 'G-1234567890',
+    storageBucket: 'flyingmarket-business-app.firebasestorage.app',
+    measurementId: 'G-JF4S91LQ4K',
   );
 }

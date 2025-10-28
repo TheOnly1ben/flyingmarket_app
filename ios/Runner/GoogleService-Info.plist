@@ -2,18 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>AD_UNIT_ID_FOR_BANNER_TEST</key>
-	<string>ca-app-pub-3940256099942544/2934735716</string>
-	<key>AD_UNIT_ID_FOR_INTERSTITIAL_TEST</key>
-	<string>ca-app-pub-3940256099942544/4411468910</string>
-	<key>CLIENT_ID</key>
-	<string>847594281234-k1l2m3n4o5p6q7r8s9t0.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.847594281234-k1l2m3n4o5p6q7r8s9t0</string>
 	<key>API_KEY</key>
-	<string>AIzaSyBvKU-dGXta1fn3u6WFXC2ltLtm-1s2y3B</string>
+	<string>AIzaSyCuXvys5pgRdQxYzJC06gLyoq6QzUFvthg</string>
 	<key>GCM_SENDER_ID</key>
-	<string>847594281234</string>
+	<string>624126531741</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
@@ -21,7 +13,7 @@
 	<key>PROJECT_ID</key>
 	<string>flyingmarket-business-app</string>
 	<key>STORAGE_BUCKET</key>
-	<string>flyingmarket-business-app.appspot.com</string>
+	<string>flyingmarket-business-app.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -33,8 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:847594281234:ios:b2c3d4e5f6789abcdef01234</string>
-	<key>DATABASE_URL</key>
-	<string>https://flyingmarket-business-app-default-rtdb.firebaseio.com</string>
+	<string>1:624126531741:ios:ae0dc0a6a1c026144d5c74</string>
 </dict>
 </plist>

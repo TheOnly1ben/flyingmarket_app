@@ -29,8 +29,38 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>flyingmarket_app</title>
+  <title>FlyingMarket - Business Management Platform</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-messaging-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-analytics-compat.js"></script>
+  
+  <!-- Firebase Configuration -->
+  <script>
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDlCIFuGlJyRUD0pGpOIR5IcVcDyKuaf_I",
+      authDomain: "flyingmarket-business-app.firebaseapp.com",
+      projectId: "flyingmarket-business-app",
+      storageBucket: "flyingmarket-business-app.firebasestorage.app",
+      messagingSenderId: "624126531741",
+      appId: "1:624126531741:web:ad1d178f082daeb84d5c74",
+      measurementId: "G-JF4S91LQ4K"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    
+    // Initialize Analytics
+    if (typeof firebase.analytics !== 'undefined') {
+      firebase.analytics();
+    }
+  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>

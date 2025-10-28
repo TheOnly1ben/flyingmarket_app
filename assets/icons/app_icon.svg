@@ -1,0 +1,26 @@
+<svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Blue background circle -->
+  <circle cx="512" cy="512" r="462" fill="#1976D2" stroke="none"/>
+  
+  <!-- White inner circle -->
+  <circle cx="512" cy="512" r="362" fill="white" stroke="none"/>
+  
+  <!-- Flight takeoff icon representation -->
+  <!-- This is a simplified version of the flight_takeoff icon -->
+  <g transform="translate(512, 512)" fill="#1976D2">
+    <!-- Airplane body -->
+    <path d="M -40 -10 L 40 -5 L 35 5 L -40 10 Z" fill="#1976D2"/>
+    
+    <!-- Left wing -->
+    <path d="M -20 -10 L -60 -30 L -50 -25 L -15 -5 Z" fill="#1976D2"/>
+    
+    <!-- Right wing -->
+    <path d="M 10 -5 L 50 -20 L 60 -15 L 15 0 Z" fill="#1976D2"/>
+    
+    <!-- Tail -->
+    <path d="M 30 5 L 45 20 L 35 15 L 25 10 Z" fill="#1976D2"/>
+    
+    <!-- Take-off line -->
+    <line x1="-80" y1="25" x2="80" y2="25" stroke="#1976D2" stroke-width="4" stroke-dasharray="8,4"/>
+  </g>
+</svg>

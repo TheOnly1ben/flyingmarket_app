@@ -1,44 +1,26 @@
 {
   "project_info": {
-    "project_number": "847594281234",
+    "project_number": "624126531741",
     "project_id": "flyingmarket-business-app",
-    "storage_bucket": "flyingmarket-business-app.appspot.com"
+    "storage_bucket": "flyingmarket-business-app.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:847594281234:android:a1b2c3d4e5f6789abcdef012",
+        "mobilesdk_app_id": "1:624126531741:android:d0a9429352d330824d5c74",
         "android_client_info": {
           "package_name": "com.example.flyingmarket_app"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "847594281234-1a2b3c4d5e6f7g8h9i0j.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.flyingmarket_app",
-            "certificate_hash": "0123456789abcdef0123456789abcdef01234567"
-          }
-        },
-        {
-          "client_id": "847594281234-k1l2m3n4o5p6q7r8s9t0.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBvKU-dGXta1fn3u6WFXC2ltLtm-1s2y3B"
+          "current_key": "AIzaSyDseLzs0zYXNyAmonLcXKTDE80cpYEjWE0"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "847594281234-k1l2m3n4o5p6q7r8s9t0.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

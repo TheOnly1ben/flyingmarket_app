@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'firebase_options.dart';
 import 'screens/admin_dashboard.dart';
 import 'screens/worker_dashboard.dart';
@@ -39,12 +40,32 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  print('🚀 Starting FlyingMarket in Development Mode');
-  print('📱 Using Simple Authentication with Mock Data');
-  print('💡 Firebase services disabled for development');
+  // Platform-aware Firebase initialization
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
 
-  // Skip Firebase initialization in development mode
-  // This prevents API key errors and allows the app to work with mock data
+    // Platform-specific setup
+    if (!kIsWeb) {
+      // Mobile platforms (Android/iOS) - Set up background message handler
+      FirebaseMessaging.onBackgroundMessage(
+        _firebaseMessagingBackgroundHandler,
+      );
+      print('📱 Mobile Firebase services initialized');
+    } else {
+      // Web platform - Firebase messaging works differently on web
+      print('🌐 Web Firebase services initialized');
+    }
+
+    print('🔥 Firebase initialized successfully');
+    print('🚀 Starting FlyingMarket in Production Mode');
+    print('☁️ Using Firebase Authentication & Firestore');
+    print('📊 Project: flyingmarket-business-app');
+  } catch (e) {
+    print('❌ Firebase initialization failed: $e');
+    print('📱 Falling back to development mode');
+  }
 
   runApp(const ProviderScope(child: FlyingMarketApp()));
 }
